@@ -30,6 +30,8 @@ source "$MAKEPKG_LIBRARY/util/message.sh"
 declare -a packaging_options tidy_remove tidy_modify
 
 for lib in "$MAKEPKG_LIBRARY/tidy/"*.sh; do
+	# MSYS2 uses strip_win32.sh in place of the upstream strip module.
+	[[ ${lib##*/} == strip.sh ]] && continue
 	source "$lib"
 done
 
